@@ -77,7 +77,15 @@ Alltag des Betreibers: morgens im Büro am großen Bildschirm zuerst neue Aufgab
 - Regeln als Sätze, von genau nach allgemein: „Für [Cube]: EK × [1,7], zzgl. MwSt., auf [,99], höchstens UVP.“
 - Jede Regel klappt auf zu einem Rechner bzw. Simulator. Mit einem echten Rad (wählbar) oder einem eingetippten EK rechnet er Schritt für Schritt vor (EK × Faktor, + MwSt., Rundung, UVP-Grenze). Ändert man eine Einstellung, ändert sich das Ergebnis sofort, bevor gespeichert wird.
 
+### Einrichtung: Importe (Variante A)
+- Zeitleiste aller Lieferungen von neu nach alt, je eine Zeile in Alltagssprache („3 neue Räder, 12 Änderungen“, „7 Artikel mit Fehlern“) mit farbigem Punkt.
+- Angehaltene Lieferungen stehen oben mit Erklärung und den Knöpfen „Ist richtig, übernehmen“ und „Verwerfen“.
+- „Datei hochladen“ für den Import von Hand.
+
+### Einrichtung: Shop (Variante A)
+- Eine Zustandsseite: Verbindung (Shopname, Testshop-Hinweis in Alltagssprache, letzter Abgleich, Anzahl Räder), „Jetzt abgleichen“, „Was würde übertragen?“ (heutige Vorschau). Darunter offene Fehler, ganz unten die seltenen Einstellungen (z. B. Lieferzeit-Feld).
+- Keine Begriffe wie „Dry-Run“ oder Umgebungsvariablen.
+
 ## Noch offen
-- Einrichtung: Lieferanten, Regeln, Kalkulation, Importe, Shop-Verbindung
 - Gestaltung: Farben, Schrift, Zeichen
 - Neu für Backend und Daten: eigene Aufgaben, eigene Produkte, Fotos hochladen und ordnen, Verkäufe aus Shopify lesen (nur Stückzahlen, keine Kundendaten; Recht `read_orders`), Mail-Entwurf an den Lieferanten
