@@ -54,8 +54,12 @@ Alltag des Betreibers: morgens im Büro am großen Bildschirm zuerst neue Aufgab
 - Aufgabe anlegen (Variante C): Das Formular öffnet in der rechten Spalte der Aufgaben-Seite. Felder: Titel, Termin, Rad (optional), Notiz.
 - Produkt anlegen (Variante B): Schritt für Schritt (Fotos; Name und Marke; Größen und Preise; Prüfen). Ergänzung von Claude: Der erste Schritt fragt „Leer oder Kopie von …“. Gespeichert wird als Entwurf.
 
+### Suche (Variante A)
+- Strg+K oder Klick auf die Lupe öffnet ein Fenster in der Mitte. Ergebnisse erscheinen beim Tippen, gruppiert: Produkte, Aufgaben, „Bei Hartje, noch nicht im Sortiment“, Aktionen (z. B. „Produkt anlegen“, „Kalkulation öffnen“).
+- Bedienung mit Pfeiltasten und Enter, Esc schließt. Treffer werden hervorgehoben.
+- Gibt es mehr Treffer, führt „Alle Treffer zeigen“ zu einer Ergebnisseite.
+
 ## Noch offen
-- Suche (Strg+K)
 - Einrichtung: Lieferanten, Regeln, Kalkulation, Importe, Shop-Verbindung
 - Gestaltung: Farben, Schrift, Zeichen
 - Neu für Backend und Daten: eigene Aufgaben, eigene Produkte, Fotos hochladen und ordnen, Verkäufe aus Shopify lesen (nur Stückzahlen, keine Kundendaten; Recht `read_orders`), Mail-Entwurf an den Lieferanten
