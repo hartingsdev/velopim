@@ -1,6 +1,6 @@
 # 25. Neue Produkte gehen als Entwurf zu Shopify, Veröffentlichen ist ein Task
 
-**Status:** Angenommen (Vorgabe des Betreibers), umgesetzt
+**Status:** Ersetzt durch [33](0033-two-steps-into-the-shop.md) (22.11.2026); bis zur Umsetzung in Kraft
 
 ## Kontext
 Ein Produkt soll nicht ungeprüft im Shop sichtbar werden.

@@ -1,6 +1,6 @@
 # Neue Oberfläche für velopim
 
-Stand: 22.11.2026. Status: Entwurf zur Freigabe durch den Betreiber.
+Stand: 22.11.2026. Status: Entwurf zur Freigabe durch den Betreiber. Fragen aus der Prüfung durch einen unabhängigen Leser sind eingearbeitet.
 
 Entstanden im Gespräch mit dem Betreiber, der jede Seite an Skizzen mit Varianten ausgewählt hat. Was ohne seine ausdrückliche Wahl ergänzt wurde, ist als **Entscheidung von Claude** markiert.
 
@@ -50,6 +50,21 @@ Auslöser war ein Review aller heutigen Ansichten (22.11.2026). Die Oberfläche 
 - **Kein Login:** velopim läuft auf localhost. Die Oberfläche kennt einen Nutzer.
 - **Deutsch:** Sprache der Oberfläche ist Deutsch, Code und Bezeichner bleiben Englisch.
 - **Fotos für Shopify:** Shopify lädt Bilder über eine Adresse. Eine Adresse auf localhost erreicht Shopify nicht. Eigene Fotos müssen deshalb über die Upload-Schnittstelle von Shopify gehen (staged uploads) oder einen anderen öffentlich erreichbaren Weg.
+- **Betrieb auf einem VPS** (Vorgabe des Betreibers). So erreicht das Handy velopim. Der Betrieb auf dem VPS ist ein eigenes Vorhaben und nicht Teil dieses Entwurfs. Voraussetzung dafür: Der Zugriff ist von außen geschützt, entweder durch Authentik als vorgeschalteter Proxy oder durch ein privates Netz. velopim selbst bleibt ohne eigene Anmeldung. Bis dahin gilt [20](../../decisions/0020-no-login-localhost.md).
+
+## 3a. Weg eines Rads in den Shop
+Nach [33](../../decisions/0033-two-steps-into-the-shop.md), Wahl des Betreibers:
+- **„Ins Sortiment“** (Aufgabe „Neues Modell“, Sammelfreigabe, Suche): legt das Produkt nur in velopim an, Zustand „Entwurf“. Shopify bleibt unberührt.
+- **„In den Shop“** (Produktseite): überträgt das Produkt zu Shopify, sofort sichtbar.
+- **„Aus dem Shop nehmen“:** in Shopify wieder unsichtbar.
+- Die Aufgabe „Veröffentlichen“ entfällt.
+- **Zustände in der Oberfläche:** Entwurf (nur in velopim), Im Shop, Nicht lieferbar, Ohne Preis.
+
+## 3b. Eigene Änderungen und Lieferantenänderungen
+Nach [34](../../decisions/0034-own-edits-win.md), Wahl des Betreibers:
+- Was der Betreiber an Texten und Fotos geändert hat, wird nie still überschrieben.
+- Ändert der Lieferant ein solches Feld, entsteht eine Aufgabe „Hartje hat den Text geändert“ mit vorher und nachher. Knöpfe: „Text von Hartje übernehmen“, „Meinen behalten“, „Neu formulieren lassen“. Bei „Neu formulieren lassen“ schreibt das Textmodell aus dem neuen Lieferantentext einen Vorschlag, der die bisherigen Abweichungen des Betreibers berücksichtigt. Gespeichert wird erst nach Prüfung. Ohne `ANTHROPIC_API_KEY` fehlt dieser Knopf.
+- Neue Lieferantenfotos werden hinten angefügt. Reihenfolge, ausgeblendete und eigene Fotos bleiben.
 
 ## 4. Grundlayout
 
@@ -90,17 +105,22 @@ Jede Seite hat:
   | Art | Inhalt | Knöpfe |
   |---|---|---|
   | Neues Modell | Foto, Name, Modelljahr, Farbe. Tabelle der Größen mit Lieferbarkeit, EK und „Dein Preis“ (Vorschlag aus der Kalkulation, änderbar). Zeile „Im Shop: ein Rad mit Größenauswahl. Ändern“ statt der heutigen Trennmerkmal-Kästchen. | Ins Sortiment · Nicht aufnehmen · Später |
-  | Einkaufspreis geändert | Satz „Hartje verlangt 40 € mehr …“. Bisher und neu für EK, eigenen Preis (änderbar) und Marge. „Im Shop seit …, N verkauft“. | Neuen Preis übernehmen · Preis halten |
+  | Einkaufspreis geändert | Satz „Hartje verlangt 40 € mehr …“. Bisher und neu für EK, eigenen Preis (änderbar) und Marge. Verkaufszahlen erst nach dem Livegang (**Entscheidung von Claude**: der Testshop hat keine echten Bestellungen). | Neuen Preis übernehmen · Preis halten |
   | Verfügbarkeit (z. B. wieder lieferbar) | Was sich geändert hat und was jetzt im Shop steht. „Nur zur Info, nichts zu entscheiden.“ | Gesehen · Rad öffnen |
   | Fehler im Shop | Verständliche Ursache, was trotzdem übertragen wurde. | Kontextabhängig, z. B. Ohne das Bild übertragen · Noch mal versuchen |
   | Fehler in der Lieferung | Zeitpunkt, Anzahl, gruppiert in Alltagssprache („3 Räder ohne Strichcode (EAN)“) mit „ansehen“. | Gesehen · Liste an Hartje schicken |
   | Angehaltene Lieferung | Erklärung, warum angehalten. | Ist richtig, übernehmen · Verwerfen |
-  | Veröffentlichen | Was im Shop sichtbar wird. | Im Shop zeigen · Später |
   | Eigene Aufgabe | Titel, Notiz, Termin, verknüpftes Rad (Link). | Erledigt · Bearbeiten · Später |
+  | Lieferant hat selbst geänderten Text geändert (3b) | Vorher (dein Text), neu (Lieferant). | Text von Hartje übernehmen · Meinen behalten · Neu formulieren lassen |
+  | Lieferantenfotos weggefallen (3b) | Welche Fotos, ob sie im Shop sind. | Entfernen · Behalten |
 
   Für Aufgabenarten, die hier nicht genannt sind (z. B. Änderungen an Texten, Bildern, UVP, EAN), gilt dasselbe Muster: Satz, vorher und nachher, Knöpfe „Übernehmen“ und „Nicht übernehmen“.
 - **„Später“:** Zurückstellen wie heute die Wiedervorlage (morgen, in 3 Tagen, in einer Woche, Datum), Datum im deutschen Format.
 - **Sammelfreigabe:** Sobald Zeilen markiert sind, erscheint unten eine Leiste („3 Preisänderungen markiert“). Ihre Knöpfe richten sich nach der Art der markierten Aufgaben: gleiche Art gibt deren Hauptentscheidung („Alle 3 übernehmen“, „Alle ins Sortiment“), gemischte Arten geben nur „Gesehen“ bzw. „Später“. Bei neuen Modellen gilt jeweils der vorgeschlagene Preis.
+  - **Entscheidungen von Claude:**
+    - „Alle markieren“ erfasst alle Aufgaben, die zum gewählten Thema und Suchbegriff passen, auch nicht geladene. Vor dem Ausführen zeigt velopim die Anzahl zur Bestätigung.
+    - Neue Modelle ohne Preisvorschlag werden übersprungen und bleiben offen, mit Hinweis („12 ohne Preis übersprungen“).
+    - Die Liste lädt beim Scrollen nach, statt bei 200 abzuschneiden.
 - **Leer:** „Nichts mehr offen“ mit Zeitpunkt der nächsten erwarteten Lieferung und Anzahl der Zurückgestellten.
 - **Aufgabe anlegen:** Die Hauptaktion öffnet das Formular in der rechten Spalte, also dort, wo sonst die gewählte Aufgabe steht. Felder: Titel (Pflicht), Termin, Rad (Suche über Produkte), Notiz. Eigene Aufgaben lassen sich später bearbeiten.
 - **Handy:** dieselbe Seite als Karten, eine Karte je Aufgabe mit den Knöpfen darin.
@@ -119,10 +139,14 @@ Jede Seite hat:
 - **Unterseiten:** Übersicht, Fotos, Texte, Größen und Preise, Lieferant (bei eigenen Produkten entfällt sie), Verlauf.
 - **Übersicht:** zwei Spalten.
   - Links Fotos (Vorschau, „Alle N“), Texte (Name, Anfang der Beschreibung, „Bearbeiten“) sowie Größen und Preise (Größe, Lieferbar, Preis, Marge, „Bearbeiten“).
-  - Rechts „Im Shop“ (Zustand, letzter Abgleich, „Aus dem Shop nehmen“ bzw. „In den Shop“), Lieferant (Kurzinfo), Notizen (nur intern, mit dem Hinweis „Nur für dich, nie im Shop“), „Zuletzt geändert“ (zwei bis drei Einträge).
+  - Rechts „Im Shop“ (Zustand, letzter Abgleich, „In den Shop“ bzw. „Aus dem Shop nehmen“, siehe 3a), Lieferant (Kurzinfo), Notizen (nur intern, mit dem Hinweis „Nur für dich, nie im Shop“), „Zuletzt geändert“ (zwei bis drei Einträge).
 - **Fotos:** alle Fotos groß. Reihenfolge per Ziehen ändern, eigene hochladen, einzelne ausblenden. Herkunft je Foto („von Hartje“, „eigenes“).
 - **Texte:** Name im Shop, Beschreibung in einem Texteditor mit Fett, Kursiv, Liste und Absatz statt rohem HTML. Herkunft je Feld („von Hartje“, „von dir geändert“).
 - **Größen und Preise:** volle Breite. Spalten Größe, Farbe, eigene Artikelnummer, Lieferbarkeit, EK, UVP, Dein Preis, Streichpreis, Marge. Preise direkt editierbar. „Größe hinzufügen“ bei eigenen Produkten. Darunter die Aufteilung im Shop („Im Shop: ein Rad mit Größenauswahl. Ändern“).
+- **Eigene Produkte:**
+  - Die Lieferbarkeit stellt der Betreiber je Größe von Hand ein (Wahl des Betreibers): „Auf Lager“, „Lieferbar in X bis Y Tagen“, „Lieferbar ab Datum“, „Nicht lieferbar“.
+  - Größen sind optional. Ein eigenes Produkt kann auch nur eine Ausführung haben, etwa Zubehör oder eine Inspektion (**Entscheidung von Claude**).
+  - EK ist optional. Ohne EK keine Marge.
 - **Lieferant:** zugeordnete Lieferantenartikel, was der Lieferant zuletzt geliefert hat, welche Daten übernommen werden.
 - **Verlauf:** Tabelle Wann, Was, Änderung (vorher → nachher), Durch („dich“, „Hartje“, „Regel …“).
 - **Handy:** Unterleiste wischbar, Übersicht einspaltig (rechte Spalte unter die linke).
@@ -141,6 +165,7 @@ Danach öffnet die Produktseite. Gespeichert wird immer als Entwurf. In den Shop
 - Strg+K oder Klick auf die Lupe öffnet es. Ergebnisse erscheinen beim Tippen, gruppiert in Produkte, Aufgaben, „Bei Lieferanten, noch nicht im Sortiment“ und Aktionen („Produkt anlegen“, „Aufgabe anlegen“, die Bereiche der Einrichtung).
 - Pfeiltasten und Enter, Esc schließt. Der Suchbegriff wird in den Treffern hervorgehoben.
 - „Alle Treffer zeigen“ führt zu einer Ergebnisseite mit denselben Gruppen.
+- Ein Treffer unter „Bei Lieferanten, noch nicht im Sortiment“ öffnet dieselbe Ansicht wie die Aufgabe „Neues Modell“, mit „Ins Sortiment“. Das gilt auch für früher abgelehnte Modelle (**Entscheidung von Claude**).
 
 ### 5.6 Einrichtung
 Eine Seite wie die anderen, **mit Unterleiste:** Lieferanten, Regeln, Kalkulation, Importe, Shop.
@@ -213,9 +238,12 @@ Die Oberfläche braucht Daten und Funktionen, die es heute nicht gibt:
 1. **Eigene Aufgaben:** Aufgaben ohne Aktion, mit Titel, Notiz, Termin und optional einem Produkt. Anlegen, bearbeiten, erledigen.
 2. **Eigene Produkte:** Produkte und Varianten ohne Lieferantenartikel. Anlegen (auch als Kopie), Größen hinzufügen, eigene Artikelnummer wie bisher. Kalkulation und Shop-Sync müssen damit umgehen. Ohne EK keine Marge, der Preis kommt von Hand.
 3. **Fotos verwalten:** eigene Fotos hochladen und in velopim ablegen, Reihenfolge und Sichtbarkeit je Produkt speichern, Herkunft je Foto. Übertragung zu Shopify über deren Upload-Schnittstelle (siehe Abschnitt 3). Die Projektion bleibt die einzige Quelle für den Sync.
-4. **Sammelentscheidungen:** eine Entscheidung für mehrere Aufgaben auf einmal, mit Ergebnis je Aufgabe.
+4. **Sammelentscheidungen:** eine Entscheidung für mehrere Aufgaben auf einmal, nach IDs oder nach Filter (Thema und Suchbegriff), mit Ergebnis je Aufgabe. Dazu eine Aufgabenliste mit Nachladen statt fester Obergrenze.
 5. **Aufgabenart „nur zur Info“:** „Gesehen“ schließt ohne Wirkung. Das gibt es heute schon für Verfügbarkeit und Datenprobleme, es heißt nur anders.
-6. **Verkäufe aus Shopify:** verkaufte Stückzahl je Produkt für die Anzeige „N verkauft“. Nur Stückzahlen, keine Kunden- oder Bestelldaten speichern. Braucht das Shopify-Recht `read_orders`.
+6. **Weg in den Shop (3a, [33](../../decisions/0033-two-steps-into-the-shop.md)):** „Ins Sortiment“ ohne Shopify. „In den Shop“ überträgt und macht sofort sichtbar, „Aus dem Shop nehmen“ macht wieder unsichtbar. Die Aufgabe „Veröffentlichen“ entfällt, bestehende werden aufgelöst.
+6a. **Eigene Änderungen ([34](../../decisions/0034-own-edits-win.md)):** Herkunft je Text und Foto, eigenes Fotomodell (Herkunft, Position, Sichtbarkeit, stabiler Schlüssel je Lieferantenfoto). Neue Aufgabenarten für geänderte Lieferantentexte und weggefallene Lieferantenfotos. „Neu formulieren lassen“ über das vorhandene Paket `describe`.
+6b. **Lieferbarkeit eigener Produkte:** von Hand je Variante. Die Projektion für Shopify muss sie statt der Lieferantendaten verwenden. Der Positivlisten-Test ([6](../../decisions/0006-shopify-projection-allowlist.md)) wird erweitert.
+6c. **Ins Sortiment ohne Aufgabe:** Ein Produkt lässt sich direkt aus Lieferantenartikeln anlegen (Suche), auch nach früherer Ablehnung.
 7. **Suche erweitert:** Lieferantenartikel, die noch nicht im Sortiment sind, und Aktionen. Ergebnisse gruppiert.
 8. **Kalkulation simulieren:** Preis für einen gegebenen EK bzw. ein Rad mit einer (auch ungespeicherten) Regel berechnen, mit Zwischenschritten.
 9. **Live-Vorschau der Zuordnung:** einen Rohdatensatz der letzten Lieferung mit einer (auch ungespeicherten) Zuordnung normalisieren. Die Vorschau einer Beispieldatei gibt es heute schon.

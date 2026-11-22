@@ -28,7 +28,7 @@ Jede Architekturentscheidung hat eine eigene Datei mit Kontext, Entscheidung, Al
 | 22 | [Ein neues Modell ist eine Aktion und ein Task](0022-new-model-one-task.md) | Angenommen (vom Betreiber bestätigt), umgesetzt |
 | 23 | [Eigene Artikelnummern für Varianten](0023-own-skus.md) | Angenommen (Vorgabe des Betreibers), umgesetzt |
 | 24 | [Kalkulation in der Oberfläche pflegen, Preise im Freigabe-Task zeigen](0024-pricing-config-in-ui.md) | Angenommen (Vorgabe des Betreibers) |
-| 25 | [Neue Produkte gehen als Entwurf zu Shopify, Veröffentlichen ist ein Task](0025-publish-task.md) | Angenommen (Vorgabe des Betreibers), umgesetzt |
+| 25 | [Neue Produkte gehen als Entwurf zu Shopify, Veröffentlichen ist ein Task](0025-publish-task.md) | Ersetzt durch 33 |
 | 26 | [Regeln entscheiden, ob Preise dem Einkaufspreis folgen](0026-price-follow-rules.md) | Angenommen (Vorgabe des Betreibers), umgesetzt |
 | 27 | [Verfügbarkeit wird nicht kopiert, sondern live gelesen](0027-availability-is-live.md) | Vorläufig, ohne Betreiber entschieden |
 | 28 | [Nutzungsrichtlinie je Lieferant, Marke und Datengruppe](0028-usage-policy.md) | Angenommen, umgesetzt; Bedeutung der Stufen vorläufig |
@@ -36,3 +36,5 @@ Jede Architekturentscheidung hat eine eigene Datei mit Kontext, Entscheidung, Al
 | 30 | [velopim holt Lieferantendateien selbst ab, über Jobs in River](0030-fetch-jobs.md) | Angenommen (Vorgabe des Betreibers), umgesetzt; Ausgestaltung vorläufig |
 | 31 | [Wiedervorlage für Aufgaben und tägliche Mail](0031-snooze-and-daily-mail.md) | Angenommen (Vorgabe des Betreibers), umgesetzt |
 | 32 | [Produktbeschreibungen als Vorschlag vom Textmodell](0032-description-drafts.md) | Vorläufig, ohne Betreiber im Detail entschieden; gegen die echte API nicht geprüft |
+| 33 | [Zwei Schritte in den Shop: „Ins Sortiment“ und „In den Shop“](0033-two-steps-into-the-shop.md) | Angenommen, noch nicht umgesetzt |
+| 34 | [Eigene Änderungen gewinnen, Lieferantenänderungen werden erfragt](0034-own-edits-win.md) | Angenommen, noch nicht umgesetzt |
