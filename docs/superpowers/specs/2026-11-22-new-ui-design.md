@@ -59,6 +59,9 @@ Alltag des Betreibers: morgens im Büro am großen Bildschirm zuerst neue Aufgab
 - Bedienung mit Pfeiltasten und Enter, Esc schließt. Treffer werden hervorgehoben.
 - Gibt es mehr Treffer, führt „Alle Treffer zeigen“ zu einer Ergebnisseite.
 
+### Einrichtung: Aufbau (Variante A)
+- Eine Seite wie Aufgaben und Produkte. Die Bereiche stehen in der Unterleiste: Lieferanten, Regeln, Kalkulation, Importe, Shop.
+
 ## Noch offen
 - Einrichtung: Lieferanten, Regeln, Kalkulation, Importe, Shop-Verbindung
 - Gestaltung: Farben, Schrift, Zeichen
