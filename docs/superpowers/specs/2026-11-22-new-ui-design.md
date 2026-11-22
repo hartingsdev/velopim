@@ -62,6 +62,13 @@ Alltag des Betreibers: morgens im Büro am großen Bildschirm zuerst neue Aufgab
 ### Einrichtung: Aufbau (Variante A)
 - Eine Seite wie Aufgaben und Produkte. Die Bereiche stehen in der Unterleiste: Lieferanten, Regeln, Kalkulation, Importe, Shop.
 
+### Einrichtung: Lieferanten (Kombination C, A, B)
+- Neuer Lieferant: Assistent in fünf Schritten. 1. Art der Quelle (Datei, DST, veloconnect), 2. Beispiel laden bzw. Zugang prüfen, 3. Felder zuordnen mit Live-Vorschau, 4. Verfügbarkeit, 5. was übernommen wird und fertig.
+- Bestehender Lieferant: Unterseiten wie beim Produkt. Übersicht (letzte Lieferungen, ein Beispielartikel „wie velopim ihn versteht“, rechts Quelle und Übernahme), dann Quelle und Abruf, Zuordnung der Felder, Verfügbarkeit, Was übernommen wird.
+- Zuordnung der Felder: links „In der Datei“ → „Bei velopim“. Rechts die Live-Vorschau eines echten Artikels der letzten Lieferung, nicht zugeordnete Felder sind markiert, eine andere Zeile lässt sich wählen.
+- „Quelle und Abruf“ kann mehrere Quellen eines Lieferanten zeigen (Hartje: DST für den Katalog, veloconnect für Preise und Lieferbarkeit). Das hängt an der offenen Anbindungsentscheidung.
+- Kopf: „Jetzt abholen“ und „Speichern“.
+
 ## Noch offen
 - Einrichtung: Lieferanten, Regeln, Kalkulation, Importe, Shop-Verbindung
 - Gestaltung: Farben, Schrift, Zeichen
