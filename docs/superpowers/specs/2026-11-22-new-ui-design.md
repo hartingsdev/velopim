@@ -69,6 +69,14 @@ Alltag des Betreibers: morgens im Büro am großen Bildschirm zuerst neue Aufgab
 - „Quelle und Abruf“ kann mehrere Quellen eines Lieferanten zeigen (Hartje: DST für den Katalog, veloconnect für Preise und Lieferbarkeit). Das hängt an der offenen Anbindungsentscheidung.
 - Kopf: „Jetzt abholen“ und „Speichern“.
 
+### Einrichtung: Regeln (Variante A)
+- Jede Regel ist ein lesbarer Satz mit anklickbaren Teilen: „Wenn der [EK steigt] bei [Hartje] um [bis 5 %], [automatisch übernehmen].“ Ein Schalter schaltet sie an und aus. „Regel“ legt eine neue an.
+- Begriffe wie „Schutzregel“ oder „genaueste passende Regel“ erscheinen nicht in der Oberfläche. Die Vorrangregeln bleiben im Hintergrund.
+
+### Einrichtung: Kalkulation (Variante A mit Rechner)
+- Regeln als Sätze, von genau nach allgemein: „Für [Cube]: EK × [1,7], zzgl. MwSt., auf [,99], höchstens UVP.“
+- Jede Regel klappt auf zu einem Rechner bzw. Simulator. Mit einem echten Rad (wählbar) oder einem eingetippten EK rechnet er Schritt für Schritt vor (EK × Faktor, + MwSt., Rundung, UVP-Grenze). Ändert man eine Einstellung, ändert sich das Ergebnis sofort, bevor gespeichert wird.
+
 ## Noch offen
 - Einrichtung: Lieferanten, Regeln, Kalkulation, Importe, Shop-Verbindung
 - Gestaltung: Farben, Schrift, Zeichen
