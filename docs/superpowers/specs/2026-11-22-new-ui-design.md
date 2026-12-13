@@ -1,6 +1,6 @@
 # Neue Oberfläche für velopim
 
-Stand: 22.11.2026. Status: Entwurf zur Freigabe durch den Betreiber. Fragen aus der Prüfung durch einen unabhängigen Leser sind eingearbeitet.
+Stand: 22.11.2026. Status: Freigegeben durch den Betreiber am 13.12.2026. Fragen aus der Prüfung durch einen unabhängigen Leser sind eingearbeitet.
 
 Entstanden im Gespräch mit dem Betreiber, der jede Seite an Skizzen mit Varianten ausgewählt hat. Was ohne seine ausdrückliche Wahl ergänzt wurde, ist als **Entscheidung von Claude** markiert.
 
